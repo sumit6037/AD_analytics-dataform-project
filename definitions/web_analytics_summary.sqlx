@@ -1,0 +1,22 @@
+config {
+    type: "table",
+    schema: "analytics_reporting",
+    name: "ga4_summary"
+}
+
+WITH
+  combined_data AS (
+  SELECT
+    'ApplyDigital' AS brand,
+    '309820482' AS property_id,
+    PARSE_DATE('%Y%m%d', event_date) AS event_date,
+    COUNTIF(event_name = 'session_start') AS total_sessions,
+    COUNTIF(event_name = 'page_view') AS total_pageviews
+  FROM
+    `apply-data-demo.analytics_309820482.events_*`
+  GROUP BY
+    event_date )
+SELECT
+  *
+FROM
+  combined_data
